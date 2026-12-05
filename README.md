@@ -22,3 +22,20 @@ bun run build
 ```
 
 The App Router lives in `src/app`. The demo is designed to keep reusable UI in `src/components` and replaceable catalogue, brand, and contact content in `src/data`.
+
+## Demo imagery and brand marks
+
+The workshop, category, and product images in `public/images` were generated for this concept using OpenAI ImageGen, then cropped and optimised as WebP files. They depict illustrative hardware and a generic workshop.
+
+- Workshop image prompt: an organised workshop photographed in warm natural light, with an unbranded cordless drill, hand tools, and safety goggles.
+- Category image prompt: editorial hardware photography covering power tools, hand tools, building materials, plumbing, electrical supplies, and paint.
+- Product image prompt: neutral studio photography of eight unbranded hardware products on a consistent light-grey background.
+
+The files in `public/brands` are WebP conversions of the following Wikimedia Commons examples. The marks belong to their respective owners. The showcase presents these marks as examples for the demo.
+
+- [Bosch](https://commons.wikimedia.org/wiki/File:Bosch-Logo.svg)
+- [DeWalt](https://commons.wikimedia.org/wiki/File:DeWalt_Logo.svg)
+- [Makita](https://commons.wikimedia.org/wiki/File:Makita_Logo.svg)
+- [Metabo](https://commons.wikimedia.org/wiki/File:Metabo_logo_(no_tagline).svg)
+- [Milwaukee](https://commons.wikimedia.org/wiki/File:Milwaukee_Logo.svg)
+- [Stanley](https://commons.wikimedia.org/wiki/File:Stanley_Hand_Tools_logo.svg)
