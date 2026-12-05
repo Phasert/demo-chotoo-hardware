@@ -1,21 +1,30 @@
 import type { BusinessDetails } from "./types";
 
 /**
- * Business details are intentionally empty: none have been verified.
- * Fill in `value`, `location` and `hours` once Chotoo Hardware supplies them;
- * the contact section and header button switch to live links automatically.
+ * Business details as published on the business's own Facebook page
+ * (About / Intro, checked 5 December 2026). Opening hours are not listed there,
+ * so `hours` stays null until the business confirms them.
  *
- * phone / whatsapp: international digits, e.g. "18681234567"
- * directions: a street address or Google Maps search string
+ * phone / whatsapp `value`: international digits, used to build tel: and wa.me links
+ * directions `value`: a Google Maps search string
  */
 export const business: BusinessDetails = {
-  name: "Chotoo Hardware",
-  location: null,
+  name: "Chotoo & Sons General Hardware Ltd.",
+  shortName: "Chotoo & Sons",
+  tagline: "For all your building needs",
+  location: "Corner Goose Lane and El Socorro Road, San Juan, Trinidad and Tobago",
   hours: null,
+  website: "chotoohardware.com",
+  source: "facebook.com/profile.php?id=100068734180314",
   channels: [
-    { kind: "phone", label: "Call Us", value: null },
-    { kind: "whatsapp", label: "WhatsApp Us", value: null },
-    { kind: "directions", label: "Get Directions", value: null },
+    { kind: "phone", label: "Call Us", value: "18686751412", display: "(868) 675-1412" },
+    { kind: "whatsapp", label: "WhatsApp Us", value: "18687171155", display: "(868) 717-1155" },
+    {
+      kind: "directions",
+      label: "Get Directions",
+      value: "Chotoo and Sons General Hardware, Goose Lane and El Socorro Road, San Juan, Trinidad and Tobago",
+      display: "Goose Lane & El Socorro Rd, San Juan",
+    },
   ],
 };
 

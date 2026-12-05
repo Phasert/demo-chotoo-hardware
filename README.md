@@ -23,6 +23,10 @@ bun run build
 
 The App Router lives in `src/app`. The demo is designed to keep reusable UI in `src/components` and replaceable catalogue, brand, and contact content in `src/data`.
 
+## Business details
+
+The business name, slogan, address, phone, WhatsApp and website in `src/data/contact.ts` come from the public Facebook page of Chotoo & Sons General Hardware (checked 5 December 2026). Opening hours are not published there, so the site asks visitors to call ahead. The green and yellow palette and the house mark in `Wordmark.tsx` follow the store's logo and signage; replace the mark with the official logo file once supplied.
+
 ## Demo imagery and brand marks
 
 The workshop, category, and product images in `public/images` were generated for this concept using OpenAI ImageGen, then cropped and optimised as WebP files. They depict illustrative hardware and a generic workshop.

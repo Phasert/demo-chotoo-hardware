@@ -1,7 +1,7 @@
 import type { BrandShowcase } from "./types";
 
 /**
- * Example supplier marks for the demo. These are NOT verified Chotoo Hardware
+ * Example supplier marks for the demo. These are NOT verified Chotoo & Sons
  * suppliers. Swap in the confirmed list (and set `verified: true`) when supplied.
  * Logo sources are listed in README.md. Marks belong to their respective owners.
  */

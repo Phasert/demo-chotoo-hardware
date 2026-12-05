@@ -92,7 +92,7 @@ export function ProductDialog({ product, onClose }: ProductDialogProps) {
             </ul>
             <p className="mt-auto border-t border-line pt-5 text-[13px] leading-relaxed text-ink-soft max-md:mt-8">
               Illustrative product for this website concept. Availability, brands and pricing would
-              come from Chotoo Hardware.
+              come from Chotoo &amp; Sons.
             </p>
           </div>
         </div>

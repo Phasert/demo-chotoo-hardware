@@ -1,5 +1,5 @@
 /**
- * Content types for the Chotoo Hardware demo.
+ * Content types for the Chotoo & Sons General Hardware demo.
  * Replace the data files in this folder when verified business content is supplied.
  */
 
@@ -53,12 +53,20 @@ export type ContactKind = "phone" | "whatsapp" | "directions";
 export interface ContactChannel {
   kind: ContactKind;
   label: string;
-  /** Verified value (phone number, WhatsApp number or address). Null until supplied. */
+  /** Verified value used to build the link (digits for phone/WhatsApp, a maps query for directions). */
   value: string | null;
+  /** How the value is shown on the page. */
+  display?: string;
 }
 
 export interface BusinessDetails {
   name: string;
+  /** Short name for tight spaces such as the header. */
+  shortName: string;
+  tagline: string;
+  website: string | null;
+  /** Where these details were checked, for the record. */
+  source: string;
   location: string | null;
   hours: string | null;
   channels: ContactChannel[];

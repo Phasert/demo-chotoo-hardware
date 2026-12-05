@@ -1,7 +1,7 @@
 import type { Category } from "./types";
 
-/** Illustrative departments. Replace with Chotoo Hardware's verified departments. */
-export const categories: Category[] = [
+/** Illustrative departments. Ordered to lead with building materials. Replace with the store's verified departments. */
+const departments: Category[] = [
   {
     id: "power-tools",
     name: "Power Tools",
@@ -45,6 +45,20 @@ export const categories: Category[] = [
     imageAlt: "Open paint tins and brushes on a paint-splattered drop cloth",
   },
 ];
+
+/** Display order: building materials first, matching the store's own promotions. */
+export const categoryOrder: Category["id"][] = [
+  "building-materials",
+  "paint",
+  "plumbing",
+  "power-tools",
+  "hand-tools",
+  "electrical",
+];
+
+export const categories: Category[] = categoryOrder.map(
+  (id) => departments.find((category) => category.id === id)!,
+);
 
 export const categoryById = Object.fromEntries(
   categories.map((category) => [category.id, category]),

@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #20252b;
-  --color-charcoal-deep: #171b20;
-  --color-steel: #343a40;
-  --color-yellow: #f4b942;
-  --color-yellow-deep: #e0a52e;
-  --color-cream: #f7f2e7;
-  --color-mist: #f5f6f7;
-  --color-line: #e3e6e9;
-  --color-ink-soft: #5a636c;
-  --color-on-dark-soft: #b9c0c7;
+  /* Chotoo & Sons brand: deep green from the storefront and logo ring, sun yellow
+     from the logo and price callouts. Token names kept from the original palette. */
+  --color-charcoal: #12341f;
+  --color-charcoal-deep: #0a2314;
+  --color-steel: #2b3d31;
+  --color-leaf: #2f9e4a;
+  --color-yellow: #f7c331;
+  --color-yellow-deep: #e5ae14;
+  --color-cream: #f6f3e6;
+  --color-mist: #f2f5f1;
+  --color-line: #dfe6df;
+  --color-ink-soft: #54645a;
+  --color-on-dark-soft: #b3c8b9;
 
   /* Reliable system stack: no build-time font downloads. */
   --font-sans:
@@ -88,6 +91,160 @@
   .enter-image {
     animation: image-reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
   }
+}
+
+/* ---------- Hero headline, photo and spotlight ---------- */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders inside the clipping mask. */
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hero-line > span {
+  display: inline-block;
+}
+
+.hero-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.12em;
+  background: var(--color-yellow);
+  transform-origin: left center;
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: line-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+  }
+
+  .hero-underline {
+    animation: draw-x 0.6s cubic-bezier(0.6, 0, 0.2, 1) 0.85s both;
+  }
+
+  .hero-photo {
+    animation: photo-settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-seam {
+    transform-origin: top center;
+    animation: draw-y 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
+  }
+
+  .spotlight {
+    animation: card-pop 0.7s cubic-bezier(0.2, 0.75, 0.15, 1) 0.9s both;
+  }
+
+  /* Products replay a short staggered entrance whenever the filter changes. */
+  .card-in {
+    animation: rise-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+}
+
+/* ---------- Scroll-linked reveals (progressive: no JS, skipped where unsupported) ---------- */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+  }
+}
+
+/* ---------- Nav active indicator ---------- */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--color-yellow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nav-link[aria-current="location"]::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link:hover:not([aria-current="location"])::after {
+  opacity: 0.45;
+}
+
+/* ---------- Industrial edge for the contact close ---------- */
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-yellow) 0 14px,
+    var(--color-charcoal) 14px 28px
+  );
 }
 
 /* ---------- Brand marquee ---------- */
@@ -178,7 +335,7 @@
 }
 
 .product-dialog::backdrop {
-  background: rgb(16 19 23 / 0.72);
+  background: rgb(6 24 13 / 0.74);
 }
 
 @media (prefers-reduced-motion: no-preference) {

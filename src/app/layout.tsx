@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Chotoo Hardware | Tools, Building Materials & Hardware Essentials",
+  title: "Chotoo & Sons General Hardware | San Juan, Trinidad and Tobago",
   description:
-    "A website concept for Chotoo Hardware: browse hardware categories, featured products and supplier brands. Illustrative demonstration content.",
+    "For all your building needs: a website concept for Chotoo & Sons General Hardware, Corner Goose Lane and El Socorro Road, San Juan. Illustrative demonstration content.",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#20252b",
+  themeColor: "#12341f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,10 +1,11 @@
+import { categoryOrder } from "./categories";
 import type { Product } from "./types";
 
 /**
  * Illustrative product examples. They show how inventory could be presented;
  * they are not a statement of current stock. No prices are shown by design.
  */
-export const products: Product[] = [
+const items: Product[] = [
   {
     id: "cordless-drill",
     name: "Cordless Drill / Driver",
@@ -94,3 +95,8 @@ export const products: Product[] = [
     imageAlt: "White paint pail with a yellow label and metal handle",
   },
 ];
+
+/** Grouped in department display order (stable within a department). */
+export const products: Product[] = [...items].sort(
+  (a, b) => categoryOrder.indexOf(a.categoryId) - categoryOrder.indexOf(b.categoryId),
+);

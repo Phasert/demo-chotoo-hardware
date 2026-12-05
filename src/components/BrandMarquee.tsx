@@ -55,18 +55,21 @@ export function BrandMarquee() {
     <section id="brands" aria-labelledby="brands-title" className="on-light border-y border-line bg-white">
       <div className="mx-auto max-w-[1240px] px-5 pt-14 md:px-8 md:pt-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">Suppliers</p>
+          <div className="reveal max-w-2xl">
+            <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">
+              <span aria-hidden="true" className="h-[3px] w-6 bg-yellow" />
+              Suppliers
+            </p>
             <h2
               id="brands-title"
-              className="mt-2 font-display text-[clamp(1.9rem,3.6vw,2.6rem)] font-extrabold tracking-[-0.02em]"
+              className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.75rem)] font-extrabold leading-[1.05] tracking-[-0.025em]"
             >
               {verified ? "Brands We Carry" : "Featured Brand Showcase — Demo"}
             </h2>
             <p className="mt-3 text-ink-soft">
               {verified
                 ? "Trusted names across tools, hardware and building supplies."
-                : "Example supplier marks showing how a brand bar would look. These are not confirmed Chotoo Hardware suppliers; the final list would use verified brands."}
+                : "Example supplier marks showing how a brand bar would look; these are not confirmed Chotoo & Sons suppliers. Brands from the store's own promotions, such as TCL, Rockhard and Supreme, would replace them once logos are supplied."}
             </p>
           </div>
           <button
