@@ -1,34 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Chotoo & Sons brand: deep green from the storefront and logo ring, sun yellow
-     from the logo and price callouts. Token names kept from the original palette. */
-  --color-charcoal: #12341f;
-  --color-charcoal-deep: #0a2314;
-  --color-steel: #2b3d31;
+  /* Site palette: the store's Facebook and logo theme, deep green with sun-yellow
+     accents. "charcoal" and friends keep their names but are now greens. */
+  --color-ink: #081a10;
+  --color-charcoal: #0f2a1a;
+  --color-panel: #143523;
+  --color-panel-hi: #1a4029;
+  --color-edge: #285a3d;
+  --color-gold: #f7c331;
+  --color-gold-deep: #e5ae14;
   --color-leaf: #2f9e4a;
-  --color-yellow: #f7c331;
-  --color-yellow-deep: #e5ae14;
-  --color-cream: #f6f3e6;
-  --color-mist: #f2f5f1;
-  --color-line: #dfe6df;
-  --color-ink-soft: #54645a;
-  --color-on-dark-soft: #b3c8b9;
+  --color-bone: #f6f3e6;
+  --color-dust: #b6cbbc;
+  --color-muted: #8fab99;
+  --color-wa: #25d366;
+  --color-wa-deep: #1fba59;
 
-  /* Reliable system stack: no build-time font downloads. */
-  --font-sans:
-    "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* next/font sets these variables on <html>; system fonts are the fallback. */
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-display:
-    "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+    var(--font-barlow), "Arial Narrow", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-padding-top: 4.5rem;
-    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
+    background: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -42,28 +41,36 @@
   }
 
   body {
-    background: #fff;
-    color: var(--color-charcoal);
+    background: var(--color-charcoal);
+    color: var(--color-bone);
     font-family: var(--font-sans);
-    text-rendering: optimizeLegibility;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-yellow);
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
   }
 
-  .on-light :focus-visible,
-  .on-light:focus-visible {
-    outline-color: var(--color-charcoal);
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
   }
 }
 
-/* ---------- Hero entrance (one subtle sequence) ---------- */
+/* ---------- Hazard stripes ---------- */
+.hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-gold) 0 12px,
+    var(--color-ink) 12px 24px
+  );
+}
+
+/* ---------- Shared keyframes ---------- */
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -71,70 +78,18 @@
   }
 }
 
-@keyframes image-reveal {
+@keyframes word-in {
   from {
     opacity: 0;
-    clip-path: inset(0 0 0 12%);
+    transform: translateY(0.55em) skewY(4deg);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .enter {
-    animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
-  }
-
-  .enter-image {
-    animation: image-reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-  }
-}
-
-/* ---------- Hero headline, photo and spotlight ---------- */
-.hero-line {
-  display: block;
-  overflow: hidden;
-  /* Room for descenders inside the clipping mask. */
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-
-.hero-line > span {
-  display: inline-block;
-}
-
-.hero-underline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.02em;
-  height: 0.12em;
-  background: var(--color-yellow);
-  transform-origin: left center;
-}
-
-@keyframes line-up {
-  from {
-    transform: translateY(105%);
-  }
-  to {
     transform: none;
   }
 }
 
-@keyframes draw-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes draw-y {
+@keyframes band-paint {
   from {
     transform: scaleY(0);
   }
@@ -143,19 +98,62 @@
   }
 }
 
-@keyframes photo-settle {
+@keyframes wet-sheen {
   from {
-    transform: scale(1.09);
+    opacity: 0.16;
   }
   to {
-    transform: scale(1);
+    opacity: 0;
   }
 }
 
-@keyframes card-pop {
+/* The roller runs down band 1, up band 2, down band 3... (bands are 120 units wide). */
+@keyframes roller-path {
+  0% {
+    opacity: 0;
+    transform: translate(60px, 0px);
+  }
+  3% {
+    opacity: 1;
+  }
+  20% {
+    transform: translate(60px, 290px);
+  }
+  21% {
+    transform: translate(180px, 290px);
+  }
+  40% {
+    transform: translate(180px, 10px);
+  }
+  41% {
+    transform: translate(300px, 10px);
+  }
+  60% {
+    transform: translate(300px, 290px);
+  }
+  61% {
+    transform: translate(420px, 290px);
+  }
+  80% {
+    transform: translate(420px, 10px);
+  }
+  81% {
+    transform: translate(540px, 10px);
+  }
+  96% {
+    opacity: 1;
+    transform: translate(540px, 290px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(560px, 320px);
+  }
+}
+
+@keyframes chip-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -163,110 +161,25 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-line > span {
-    animation: line-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) both;
-    animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
   }
-
-  .hero-underline {
-    animation: draw-x 0.6s cubic-bezier(0.6, 0, 0.2, 1) 0.85s both;
+  70% {
+    box-shadow: 0 0 0 16px rgb(37 211 102 / 0);
   }
-
-  .hero-photo {
-    animation: photo-settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .hero-seam {
-    transform-origin: top center;
-    animation: draw-y 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
-  }
-
-  .spotlight {
-    animation: card-pop 0.7s cubic-bezier(0.2, 0.75, 0.15, 1) 0.9s both;
-  }
-
-  /* Products replay a short staggered entrance whenever the filter changes. */
-  .card-in {
-    animation: rise-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 55ms);
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
   }
 }
 
-/* ---------- Scroll-linked reveals (progressive: no JS, skipped where unsupported) ---------- */
-@keyframes reveal-up {
+@keyframes sheen {
   from {
-    opacity: 0;
-    transform: translateY(28px);
+    background-position: 200% 0;
   }
   to {
-    opacity: 1;
-    transform: none;
+    background-position: -200% 0;
   }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 28%;
-    }
-  }
-}
-
-/* ---------- Nav active indicator ---------- */
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.2rem;
-  height: 2px;
-  background: var(--color-yellow);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.nav-link[aria-current="location"]::after,
-.nav-link:hover::after {
-  transform: scaleX(1);
-}
-
-.nav-link:hover:not([aria-current="location"])::after {
-  opacity: 0.45;
-}
-
-/* ---------- Industrial edge for the contact close ---------- */
-.hazard-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--color-yellow) 0 14px,
-    var(--color-charcoal) 14px 28px
-  );
-}
-
-/* ---------- Brand marquee ---------- */
-.marquee {
-  --marquee-duration: 90s;
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll var(--marquee-duration) linear infinite;
-  will-change: transform;
-}
-
-/* Two identical groups: moving by exactly one group width (-50%) loops with no seam. */
-.marquee-group {
-  display: flex;
-  flex: none;
-  align-items: center;
 }
 
 @keyframes marquee-scroll {
@@ -278,7 +191,356 @@
   }
 }
 
-.marquee[data-paused="true"] .marquee-track {
+@keyframes intro-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+    clip-path: inset(0 100% 0 0);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-out {
+  0%,
+  70% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Logo intro (under one second, first visit per session) ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  pointer-events: none;
+  animation: intro-out 0.9s ease-in both;
+}
+
+.intro > * {
+  animation: intro-mark 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html[data-intro-seen] .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero-word {
+  display: inline-block;
+}
+
+/* ---------- Hero: the 3D block wall ----------
+   Courses are laid bottom to top, left to right; then a spirit level is set on
+   top and its bubble settles in the middle. Everything is visible with no
+   animation when motion is reduced. */
+@keyframes bw-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bw-bed {
+  from {
+    opacity: 0;
+    transform: translate(-10px, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A block is lowered in from above-right, sets down and settles. */
+@keyframes bw-lay {
+  0% {
+    opacity: 0;
+    transform: translate(22px, -64px);
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    transform: translate(0, 3px);
+  }
+  80% {
+    transform: translate(0, -1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bw-shadow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes bw-level {
+  0% {
+    opacity: 0;
+    transform: translate(-48px, -70px);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(0, 2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The bubble swings past the middle a few times and comes to rest. */
+@keyframes bw-bubble {
+  0% {
+    transform: translate(10px, 5.8px);
+  }
+  30% {
+    transform: translate(-7px, -4px);
+  }
+  55% {
+    transform: translate(4px, 2.3px);
+  }
+  78% {
+    transform: translate(-1.6px, -0.9px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes bw-bubble-idle {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  92% {
+    transform: translate(2.6px, 1.5px);
+  }
+  96% {
+    transform: translate(-1.6px, -0.9px);
+  }
+}
+
+@keyframes bw-tag {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bw-tag {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: word-in 0.6s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 250ms);
+  }
+
+  .enter {
+    animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 300ms);
+  }
+
+  .bw-floor {
+    animation: bw-fade 0.9s ease-out 0.2s both;
+  }
+
+  .bw-shadow {
+    animation: bw-shadow 2.6s ease-out 0.5s both;
+  }
+
+  .bw-bed {
+    animation: bw-bed 0.35s ease-out both;
+    animation-delay: calc(var(--i) * 85ms + 380ms);
+  }
+
+  .bw-block {
+    animation: bw-lay 0.55s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 85ms + 500ms);
+  }
+
+  .bw-level {
+    animation: bw-level 0.7s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+    animation-delay: var(--t);
+  }
+
+  .bw-bubble {
+    animation:
+      bw-bubble 1.5s ease-in-out calc(var(--t) + 0.55s) both,
+      bw-bubble-idle 7s ease-in-out calc(var(--t) + 4s) infinite;
+  }
+
+  .bw-tag {
+    animation: bw-tag 0.45s cubic-bezier(0.25, 0.8, 0.3, 1.3) calc(var(--t) + 1.6s) both;
+  }
+}
+
+/* ---------- Scroll reveals (staggered) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(4% + var(--i, 0) * 5%) cover calc(22% + var(--i, 0) * 5%);
+    }
+  }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.site-header-bar {
+  transition: height 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nav-link[aria-current="location"]::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Filter tabs: sliding highlight and card stagger ---------- */
+.tab-highlight {
+  transition:
+    transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-in {
+    animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-highlight {
+    transition: none;
+  }
+}
+
+/* ---------- Product cards: lift, zoom and desktop tilt ---------- */
+.product-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.product-card:hover {
+  --lift: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-card:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Floating WhatsApp and seasonal strip ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .wa-pulse {
+    animation: wa-pulse 2.4s ease-out 2s infinite;
+  }
+
+  .sheen {
+    background-image: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: sheen 4.5s ease-in-out infinite;
+  }
+}
+
+/* ---------- Brand strip ---------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex: none;
+  min-width: 100vw;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.marquee[data-paused="true"] .marquee-track,
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
 
@@ -288,8 +550,17 @@
   }
 }
 
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
+.brand-logo {
+  color: var(--color-muted);
+  opacity: 0.85;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.brand-logo:hover {
+  color: var(--hover);
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -300,46 +571,93 @@
   .marquee-track {
     animation: none;
     width: auto;
-    justify-content: center;
   }
 
   .marquee-group {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0.5rem;
+    min-width: 0;
+    width: 100%;
+    justify-content: space-evenly;
   }
 
-  [data-marquee-copy] {
-    display: none;
-  }
-
+  .marquee-group[aria-hidden="true"],
   .marquee-toggle {
     display: none;
   }
 }
 
-/* ---------- Product dialog ---------- */
-.product-dialog {
+/* ---------- Paint preview ---------- */
+/* New paint goes on in five vertical strokes: down, up, down, up, down. */
+.paint-band {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.paint-band[data-up] {
+  transform-origin: 50% 100%;
+}
+
+.paint-wet {
+  opacity: 0;
+}
+
+.paint-roller {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paint-band {
+    animation: band-paint 0.3s linear both;
+    animation-delay: calc(var(--b) * 0.3s);
+  }
+
+  .paint-wet {
+    animation: wet-sheen 2.2s ease-out 0.2s both;
+  }
+
+  .paint-roller {
+    animation: roller-path 1.5s linear both;
+  }
+
+  .paint-chip-label {
+    animation: chip-in 0.35s ease-out both;
+  }
+}
+
+/* ---------- Dialogs ---------- */
+.sheet-dialog {
   width: min(100% - 1.5rem, 880px);
   max-width: none;
-  max-height: min(100dvh - 1.5rem, 720px);
+  max-height: min(100dvh - 1.5rem, 760px);
   margin: auto;
   padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--color-charcoal);
-  box-shadow: 0 30px 80px rgb(10 12 15 / 0.35);
+  border: 1px solid var(--color-edge);
+  border-radius: 10px;
+  background: var(--color-panel);
+  color: var(--color-bone);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
   overflow: auto;
   overscroll-behavior: contain;
 }
 
-.product-dialog::backdrop {
-  background: rgb(6 24 13 / 0.74);
+.sheet-dialog::backdrop {
+  background: rgb(5 6 7 / 0.78);
+  backdrop-filter: blur(3px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .product-dialog[open] {
+  .sheet-dialog[open] {
     animation: rise-in 0.22s ease-out;
   }
+}
+
+/* Number inputs without spinners (the calculator labels its own units). */
+.no-spin::-webkit-outer-spin-button,
+.no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spin {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }

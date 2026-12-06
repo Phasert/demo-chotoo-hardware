@@ -1,59 +1,176 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { categories, categoryById } from "@/data/categories";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Clock, MessageCircle, Search, X } from "lucide-react";
+import { categoryById } from "@/data/categories";
+import { business } from "@/data/contact";
 import { products } from "@/data/products";
-import { requestCategory, requestProduct } from "@/lib/catalogue-events";
+import { requestProduct, requestSearch } from "@/lib/catalogue-events";
+import { matchesQuery } from "@/lib/search";
+import { useTodayName } from "@/lib/today";
+import { whatsappLink } from "@/lib/whatsapp";
 
-/** Department shortcuts: filter the catalogue and jump to it. */
-export function DepartmentShortcuts() {
+const MAX_RESULTS = 5;
+
+/** Instant search: results appear under the field as you type. */
+export function HeroSearch() {
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const trimmed = query.trim();
+  const results = trimmed ? products.filter((p) => matchesQuery(p, trimmed)) : [];
+  const showPanel = open && trimmed.length > 0;
+
+  useEffect(() => {
+    if (!showPanel) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!boxRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
+  }, [showPanel]);
+
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Jump to a department">
-      {categories.map((category) => (
-        <li key={category.id}>
+    <div ref={boxRef} className="relative">
+      <form
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setOpen(false);
+          requestSearch(trimmed);
+        }}
+        className="flex rounded-md border border-white/10 bg-bone p-1.5 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.8)] focus-within:ring-3 focus-within:ring-gold"
+      >
+        <label htmlFor="hero-search" className="sr-only">
+          Search hardware products
+        </label>
+        <Search aria-hidden="true" className="ml-2.5 size-5 shrink-0 self-center text-muted" />
+        <input
+          ref={inputRef}
+          id="hero-search"
+          type="search"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setOpen(false);
+          }}
+          placeholder="Search: marble board, PVC, drill…"
+          autoComplete="off"
+          enterKeyHint="search"
+          aria-controls="hero-results"
+          className="min-h-11 min-w-0 flex-1 bg-transparent px-2.5 text-base text-ink placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+        {query ? (
           <button
             type="button"
-            onClick={() => requestCategory(category.id)}
-            className="min-h-9 rounded-full border border-white/15 px-3.5 text-[13px] font-medium text-on-dark-soft transition-colors hover:border-yellow hover:text-cream"
+            onClick={() => {
+              setQuery("");
+              inputRef.current?.focus();
+            }}
+            className="grid size-11 shrink-0 place-items-center rounded text-muted hover:text-ink"
           >
-            {category.name}
+            <X aria-hidden="true" className="size-4" />
+            <span className="sr-only">Clear search</span>
           </button>
-        </li>
-      ))}
-    </ul>
+        ) : null}
+      </form>
+
+      <div
+        id="hero-results"
+        hidden={!showPanel}
+        className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-md border border-edge bg-panel shadow-[0_24px_50px_-18px_rgb(0_0_0/0.85)]"
+      >
+        <p aria-live="polite" className="border-b border-edge px-4 py-2 text-[12px] font-semibold uppercase tracking-wider text-muted">
+          {results.length} {results.length === 1 ? "result" : "results"}
+        </p>
+        {results.length > 0 ? (
+          <ul>
+            {results.slice(0, MAX_RESULTS).map((product) => (
+              <li key={product.id}>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    setOpen(false);
+                    requestProduct({ productId: product.id, trigger: event.currentTarget });
+                  }}
+                  className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-panel-hi"
+                >
+                  <span className="relative size-11 shrink-0 overflow-hidden rounded bg-[#e4e7ea]">
+                    <Image
+                      src={product.image}
+                      alt=""
+                      fill
+                      sizes="44px"
+                      unoptimized={product.image.endsWith(".svg")}
+                      className="object-cover"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-semibold text-bone">{product.name}</span>
+                    <span className="block truncate text-[12px] text-muted">
+                      {[categoryById[product.categoryId].name, product.size].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                  <ArrowRight aria-hidden="true" className="size-4 text-gold" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="px-4 py-4 text-sm text-dust">
+            Not listed here, but the store may have it.
+            <a
+              href={whatsappLink(`Hi Chotoo & Sons, do you have ${trimmed}? What's the current price?`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center gap-2 font-bold text-wa"
+            >
+              <MessageCircle aria-hidden="true" className="size-4" />
+              Ask about “{trimmed}” on WhatsApp
+            </a>
+          </div>
+        )}
+        {results.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              requestSearch(trimmed);
+            }}
+            className="w-full border-t border-edge px-4 py-2.5 text-left text-sm font-bold text-gold hover:bg-panel-hi"
+          >
+            See all {results.length} in the catalogue
+          </button>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
-// Building materials lead: cement and blocks feature most in the store's own promotions.
-const spotlight = products.find((p) => p.id === "concrete-blocks") ?? products[0];
-
-/** Floating card over the hero photo that opens the featured product. */
-export function SpotlightCard() {
-  const category = categoryById[spotlight.categoryId];
+/** "Open 7 days a week" on the server; today's hours once the browser knows the day. */
+export function TodayHours() {
+  const today = useTodayName();
+  const entry = business.hours.find((row) => row.day === today);
   return (
-    <button
-      type="button"
-      onClick={(event) => requestProduct({ productId: spotlight.id, trigger: event.currentTarget })}
-      aria-label={`View details: ${spotlight.name}`}
-      className="spotlight group flex w-[min(100%,370px)] items-center gap-3.5 rounded-[6px] bg-white p-2.5 pr-4 text-left text-charcoal shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)] ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none"
-    >
-      <span className="relative size-16 shrink-0 overflow-hidden rounded-[4px] bg-[#e4e7ea]">
-        <Image src={spotlight.image} alt="" fill sizes="64px" className="object-cover" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-leaf" />
-          Spotlight<span className="max-[400px]:hidden"> · {category.name}</span>
+    <p className="flex items-center gap-2 text-sm text-dust">
+      <Clock aria-hidden="true" className="size-4 shrink-0 text-gold" />
+      {entry ? (
+        <span>
+          Today ({entry.day}) <span className="font-semibold text-bone">{entry.hours}</span>
         </span>
-        <span className="mt-1 block truncate text-[15px] font-bold">{spotlight.name}</span>
-      </span>
-      <span
-        aria-hidden="true"
-        className="grid size-9 shrink-0 place-items-center rounded-full bg-yellow text-charcoal transition-transform duration-300 group-hover:translate-x-0.5"
-      >
-        <ArrowRight className="size-4" />
-      </span>
-    </button>
+      ) : (
+        <span>Open 7 days a week</span>
+      )}
+      <a href="#hours" className="underline decoration-white/30 underline-offset-4 hover:text-bone">
+        All hours
+      </a>
+    </p>
   );
 }

@@ -1,10 +1,8 @@
-import type { CategoryId } from "@/data/types";
-
 /**
  * Tiny window-event bridge so controls outside the catalogue (the hero) can
- * filter products or open a product dialog without lifting state to the page.
+ * search products or open a product dialog without lifting state to the page.
  */
-export const CATEGORY_EVENT = "chotoo:category";
+export const SEARCH_EVENT = "chotoo:search";
 export const PRODUCT_EVENT = "chotoo:product";
 
 export interface ProductRequest {
@@ -13,8 +11,8 @@ export interface ProductRequest {
   trigger: HTMLElement;
 }
 
-export function requestCategory(id: CategoryId) {
-  window.dispatchEvent(new CustomEvent<CategoryId>(CATEGORY_EVENT, { detail: id }));
+export function requestSearch(query: string) {
+  window.dispatchEvent(new CustomEvent<string>(SEARCH_EVENT, { detail: query }));
 }
 
 export function requestProduct(detail: ProductRequest) {

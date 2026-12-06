@@ -19,10 +19,10 @@ export function Wordmark({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <HouseMark />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[17px] font-extrabold tracking-[0.04em] text-cream">
-          CHOTOO <span className="text-yellow">&amp;</span> SONS
-        </span>
-        <span className="mt-1 text-[9.5px] font-semibold tracking-[0.26em] text-on-dark-soft">
+        <span className="font-display text-[21px] font-extrabold uppercase leading-none tracking-[0.03em] text-bone">
+          CHOTOO <span className="text-gold">&amp;</span> SONS
+        </span>{" "}
+        <span className="mt-1 text-[9.5px] font-semibold tracking-[0.26em] text-dust">
           GENERAL HARDWARE
         </span>
       </span>
